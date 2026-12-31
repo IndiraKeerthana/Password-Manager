@@ -67,7 +67,7 @@ flutter pub get
 flutter run
 ```
 
-Configure the Supabase project URL and public publishable key for your own test project in `lib/main.dart`. Review the database setup and migration scripts before creating or migrating tables. Never put a service-role key in the client, and never apply migrations to a live vault without a backup and recovery plan.
+Configure the Supabase project URL and public publishable key for your own test project in `lib/main.dart`. For a new, disposable test database, review and run `supabase_setup.sql` to create the `passwords` and `vault_settings` tables and row-level security policies. The additional envelope migration script is a separate, migration-oriented schema change; it must not be applied blindly or treated as a prerequisite for the current `enc:v2:` client flow. Never put a service-role key in the client, and never apply migrations to a live vault without a backup and recovery plan.
 
 ```bash
 flutter analyze
